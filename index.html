@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productivity Suite - All in One</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <i class="fas fa-rocket"></i>
+                <span>Productivity Suite</span>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="#dashboard" class="nav-link active" data-tab="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#notes" class="nav-link" data-tab="notes">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>Catatan</span>
+                </a>
+                <a href="#calculator" class="nav-link" data-tab="calculator">
+                    <i class="fas fa-calculator"></i>
+                    <span>Kalkulator</span>
+                </a>
+                <a href="#priority" class="nav-link" data-tab="priority">
+                    <i class="fas fa-bullseye"></i>
+                    <span>Prioritas</span>
+                </a>
+                <a href="#finance" class="nav-link" data-tab="finance">
+                    <i class="fas fa-wallet"></i>
+                    <span>Keuangan</span>
+                </a>
+                <a href="#categories" class="nav-link" data-tab="categories">
+                    <i class="fas fa-tags"></i>
+                    <span>Kategori</span>
+                </a>
+            </div>
+
+            <button class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard -->
+        <section id="dashboard" class="tab active">
+            <div class="container">
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>Overview produktivitas Anda</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-sticky-note"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Catatan</h3>
+                            <span class="stat-number" id="statNotes">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calculator"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Histori Hitung</h3>
+                            <span class="stat-number" id="statCalculations">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Task Prioritas</h3>
+                            <span class="stat-number" id="statTasks">0</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>Total Saldo</h3>
+                            <span class="stat-number" id="statBalance">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h2>Aksi Cepat</h2>
+                    <div class="actions-grid">
+                        <button class="action-btn" data-tab="notes">
+                            <i class="fas fa-plus"></i>
+                            <span>Catatan Baru</span>
+                        </button>
+                        <button class="action-btn" data-tab="calculator">
+                            <i class="fas fa-calculator"></i>
+                            <span>Kalkulator</span>
+                        </button>
+                        <button class="action-btn" data-tab="priority">
+                            <i class="fas fa-bullseye"></i>
+                            <span>Prioritas Baru</span>
+                        </button>
+                        <button class="action-btn" data-tab="finance">
+                            <i class="fas fa-plus"></i>
+                            <span>Transaksi Baru</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notes -->
+        <section id="notes" class="tab">
+            <div class="container">
+                <div class="section-header">
+                    <h1>
+                        <i class="fas fa-sticky-note"></i>
+                        Catatan Saya
+                    </h1>
+                    <button class="btn btn-primary" id="addNoteBtn">
+                        <i class="fas fa-plus"></i>
+                        Catatan Baru
+                    </button>
+                </div>
+
+                <div class="notes-container">
+                    <div class="notes-sidebar">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="noteSearch" placeholder="Cari catatan...">
+                        </div>
+                        <div class="notes-list" id="notesList">
+                            <!-- Daftar catatan akan dimuat di sini -->
+                        </div>
+                    </div>
+
+                    <div class="notes-editor">
+                        <div class="editor-header">
+                            <input type="text" id="noteTitle" placeholder="Judul catatan..." class="input">
+                            <select id="noteCategory" class="select">
+                                <option value="personal">Personal</option>
+                                <option value="work">Work</option>
+                                <option value="ideas">Ideas</option>
+                                <option value="other">Lainnya</option>
+                            </select>
+                        </div>
+                        <textarea id="noteContent" placeholder="Tulis isi catatan di sini..." class="textarea"></textarea>
+                        <div class="editor-actions">
+                            <button class="btn btn-secondary" id="saveNote">
+                                <i class="fas fa-save"></i>
+                                Simpan
+                            </button>
+                            <button class="btn btn-danger" id="deleteNote">
+                                <i class="fas fa-trash"></i>
+                                Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator -->
+        <section id="calculator" class="tab">
+            <div class="container">
+                <div class="section-header">
+                    <h1>
+                        <i class="fas fa-calculator"></i>
+                        Kalkulator
+                    </h1>
+                    <button class="btn btn-outline" id="clearCalcBtn">
+                        <i class="fas fa-broom"></i>
+                        Clear All
+                    </button>
+                </div>
+
+                <div class="calculator-container">
+                    <div class="calculator-main">
+                        <div class="calculator">
+                            <div class="calc-display">
+                                <input type="text" id="calcDisplay" readonly value="0">
+                            </div>
+                            <div class="calc-buttons">
+                                <button class="calc-btn btn-clear" data-action="clear">C</button>
+                                <button class="calc-btn btn-clear" data-action="clear-entry">CE</button>
+                                <button class="calc-btn btn-operator" data-action="backspace">
+                                    <i class="fas fa-backspace"></i>
+                                </button>
+                                <button class="calc-btn btn-operator" data-action="/">/</button>
+                                
+                                <button class="calc-btn" data-number="7">7</button>
+                                <button class="calc-btn" data-number="8">8</button>
+                                <button class="calc-btn" data-number="9">9</button>
+                                <button class="calc-btn btn-operator" data-action="*">×</button>
+                                
+                                <button class="calc-btn" data-number="4">4</button>
+                                <button class="calc-btn" data-number="5">5</button>
+                                <button class="calc-btn" data-number="6">6</button>
+                                <button class="calc-btn btn-operator" data-action="-">-</button>
+                                
+                                <button class="calc-btn" data-number="1">1</button>
+                                <button class="calc-btn" data-number="2">2</button>
+                                <button class="calc-btn" data-number="3">3</button>
+                                <button class="calc-btn btn-operator" data-action="+">+</button>
+                                
+                                <button class="calc-btn btn-zero" data-number="0">0</button>
+                                <button class="calc-btn" data-number=".">.</button>
+                                <button class="calc-btn btn-equals" data-action="=">=</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calculator-history">
+                        <div class="history-header">
+                            <h3>
+                                <i class="fas fa-history"></i>
+                                Histori Perhitungan
+                            </h3>
+                            <button class="btn-icon" id="clearHistoryBtn" title="Hapus Histori">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                        <div class="history-list" id="historyList">
+                            <!-- Histori akan dimuat di sini -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Priority Matrix -->
+        <section id="priority" class="tab">
+            <div class="container">
+                <div class="section-header">
+                    <h1>
+                        <i class="fas fa-bullseye"></i>
+                        Matriks Prioritas
+                    </h1>
+                    <button class="btn btn-primary" id="addTaskBtn">
+                        <i class="fas fa-plus"></i>
+                        Task Baru
+                    </button>
+                </div>
+
+                <div class="priority-matrix">
+                    <div class="quadrant quadrant-1">
+                        <div class="quadrant-header">
+                            <h3>URGENT & IMPORTANT</h3>
+                            <span class="task-count">0 tasks</span>
+                        </div>
+                        <div class="tasks" id="quadrant1" data-quadrant="1">
+                            <!-- Tasks quadrant 1 -->
+                        </div>
+                    </div>
+
+                    <div class="quadrant quadrant-2">
+                        <div class="quadrant-header">
+                            <h3>NOT URGENT BUT IMPORTANT</h3>
+                            <span class="task-count">0 tasks</span>
+                        </div>
+                        <div class="tasks" id="quadrant2" data-quadrant="2">
+                            <!-- Tasks quadrant 2 -->
+                        </div>
+                    </div>
+
+                    <div class="quadrant quadrant-3">
+                        <div class="quadrant-header">
+                            <h3>URGENT BUT NOT IMPORTANT</h3>
+                            <span class="task-count">0 tasks</span>
+                        </div>
+                        <div class="tasks" id="quadrant3" data-quadrant="3">
+                            <!-- Tasks quadrant 3 -->
+                        </div>
+                    </div>
+
+                    <div class="quadrant quadrant-4">
+                        <div class="quadrant-header">
+                            <h3>NOT URGENT & NOT IMPORTANT</h3>
+                            <span class="task-count">0 tasks</span>
+                        </div>
+                        <div class="tasks" id="quadrant4" data-quadrant="4">
+                            <!-- Tasks quadrant 4 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Finance -->
+        <section id="finance" class="tab">
+            <div class="container">
+                <div class="section-header">
+                    <h1>
+                        <i class="fas fa-wallet"></i>
+                        Manajemen Keuangan
+                    </h1>
+                    <button class="btn btn-primary" id="addTransactionBtn">
+                        <i class="fas fa-plus"></i>
+                        Transaksi Baru
+                    </button>
+                </div>
+
+                <div class="finance-overview">
+                    <div class="balance-card hot-money">
+                        <div class="balance-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="balance-info">
+                            <h3>Uang Panas</h3>
+                            <span class="balance-amount" id="hotMoney">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="balance-card cold-money">
+                        <div class="balance-icon">
+                            <i class="fas fa-snowflake"></i>
+                        </div>
+                        <div class="balance-info">
+                            <h3>Uang Dingin</h3>
+                            <span class="balance-amount" id="coldMoney">Rp 0</span>
+                        </div>
+                    </div>
+
+                    <div class="balance-card total-money">
+                        <div class="balance-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="balance-info">
+                            <h3>Total Saldo</h3>
+                            <span class="balance-amount" id="totalMoney">Rp 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="finance-content">
+                    <div class="transaction-form">
+                        <h3>Tambah Transaksi Baru</h3>
+                        <div class="form-group">
+                            <input type="text" id="transDesc" placeholder="Deskripsi transaksi" class="input">
+                        </div>
+                        <div class="form-group">
+                            <input type="number" id="transAmount" placeholder="Jumlah" class="input">
+                        </div>
+                        <div class="form-group">
+                            <select id="transType" class="select">
+                                <option value="hot">Uang Panas</option>
+                                <option value="cold">Uang Dingin</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <select id="transCategory" class="select">
+                                <option value="food">Makanan</option>
+                                <option value="transport">Transportasi</option>
+                                <option value="shopping">Belanja</option>
+                                <option value="bills">Tagihan</option>
+                                <option value="income">Pendapatan</option>
+                                <option value="other">Lainnya</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary btn-block" id="saveTransaction">
+                            <i class="fas fa-save"></i>
+                            Simpan Transaksi
+                        </button>
+                    </div>
+
+                    <div class="transaction-history">
+                        <h3>Riwayat Transaksi</h3>
+                        <div class="transactions-list" id="transactionsList">
+                            <!-- Daftar transaksi akan dimuat di sini -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section id="categories" class="tab">
+            <div class="container">
+                <div class="section-header">
+                    <h1>
+                        <i class="fas fa-tags"></i>
+                        Kategori Saya
+                    </h1>
+                    <button class="btn btn-primary" id="addCategoryBtn">
+                        <i class="fas fa-plus"></i>
+                        Kategori Baru
+                    </button>
+                </div>
+
+                <div class="categories-grid" id="categoriesGrid">
+                    <!-- Daftar kategori akan dimuat di sini -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modals -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Modal Title</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Konten modal akan dimuat di sini -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
